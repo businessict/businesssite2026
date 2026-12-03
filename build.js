@@ -34,7 +34,10 @@ async function render(page, outFile, extra) {
     turnstileSiteKey: siteKey,
     ...extra
   });
-  fs.writeFileSync(path.join(DIST, outFile), html);
+  const outPath = path.join(DIST, outFile);
+  // Nested pages (e.g. /articles/foo) need their folder created first
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, html);
   console.log('  ' + outFile);
 }
 
